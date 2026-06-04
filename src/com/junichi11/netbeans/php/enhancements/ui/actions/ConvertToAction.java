@@ -21,7 +21,7 @@ import java.io.IOException;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 import javax.swing.text.StyledDocument;
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.netbeans.api.editor.EditorRegistry;
 import org.openide.cookies.EditorCookie;
 import org.openide.text.NbDocument;
@@ -88,10 +88,10 @@ abstract class ConvertToAction implements ActionListener {
         switch (getType()) {
             case STRING_2_NAME_ENTITIES:
                 // escape (name entities)
-                convertedString = StringEscapeUtils.escapeHtml(selectedText);
+                convertedString = StringEscapeUtils.escapeHtml4(selectedText);
                 break;
             case NAME_ENTITIES_2_STRING:
-                convertedString = StringEscapeUtils.unescapeHtml(selectedText);
+                convertedString = StringEscapeUtils.unescapeHtml4(selectedText);
                 break;
             default:
                 throw new AssertionError();
